@@ -117,7 +117,7 @@ test('delivers install, uninstall and reinstall over HTTP, retrying a temporary 
       ['install', 'client'], ['install', 'client'], ['uninstall', 'client'], ['install', 'replacement'],
     ]);
     assert.ok(received.every(({ method, path, body }) => method === 'POST'
-      && path === new URL(LIFECYCLE_URL).pathname
+      && path === '/api/marketplace/lifecycle?marketplace=commercetools'
       && body.project_key === env.CTP_PROJECT_KEY && body.service_url === env.CONNECT_SERVICE_URL));
   } finally {
     await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
